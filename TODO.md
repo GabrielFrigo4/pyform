@@ -38,6 +38,8 @@
 - [x] Suporte seguro à passagem de uniforms analíticos (`set_uniform`) em `ShaderProgram`.
 - [x] Adaptação antifrágil de `Makefile` e `.githooks/pre-commit` para interoperabilidade POSIX (FreeBSD, Linux, macOS).
 
+- [ ] Documentar e parametrizar include de `X11/Xlib.h` (`/usr/local/include`) para compilar `glcontext` via `uv` nativamente no FreeBSD 15.1.
+
 ### Fase 2: Shaders Procedurais e Funções de Distância (SDFs)
 
 - [ ] Implementação de shader analítico de fragmento para formas procedurais 2D via SDF (círculos, retângulos, anéis).

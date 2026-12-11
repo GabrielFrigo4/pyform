@@ -4,7 +4,7 @@
 
 ---
 
-## 📊 Matriz de Status dos Componentes
+## 📊 Matriz de Maturidade
 
 | Camada       | Subsistema / Módulo      | Arquivos Principais                                            | Status      | Descrição                                                                    |
 | :----------- | :----------------------- | :------------------------------------------------------------- | :---------- | :--------------------------------------------------------------------------- |

@@ -109,10 +109,17 @@ sudo pacman -S --needed libglvnd mesa
 
 ### FreeBSD & Astral uv
 
-No FreeBSD, a maioria dos pacotes Python com extensões em C/C++ (`moderngl`, `glcontext`, `pyglm`) não possuem _wheels_ binárias pré-compiladas no PyPI. A abordagem canônica e antifrágil consiste em utilizar os pacotes otimizados do sistema:
+No FreeBSD, pacotes com extensões em C/C++ como `glcontext` dependem de cabeçalhos X11 instalados pelo `pkg` em `/usr/local/include` (`X11/Xlib.h`, via `libX11`). O alvo `make install` injeta automaticamente `C_INCLUDE_PATH=/usr/local/include`, `CFLAGS=-I/usr/local/include` e `LDFLAGS=-L/usr/local/lib` ao invocar `uv sync` nativamente:
 
 ```sh
-sudo pkg install -y libglvnd mesa-libs ruff py312-glfw py312-moderngl py312-numpy py312-pyglm py312-pillow
+doas pkg install -y libglvnd mesa-libs libX11
+make install
+```
+
+Caso prefira aproveitar os pacotes pré-compilados do sistema via `pkg`:
+
+```sh
+doas pkg install -y libglvnd mesa-libs ruff py312-glfw py312-moderngl py312-numpy py312-pyglm py312-pillow
 uv venv --system-site-packages .venv
 ```
 

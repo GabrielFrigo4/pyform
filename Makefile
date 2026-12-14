@@ -66,6 +66,11 @@ dev:
 
 install:
 	$(UI) step "Sincronizando dependências do PyForm..."
+	if [ "$$(uname -s)" = "FreeBSD" ]; then \
+		export C_INCLUDE_PATH="/usr/local/include$${C_INCLUDE_PATH:+:$$C_INCLUDE_PATH}"; \
+		export CFLAGS="-I/usr/local/include $${CFLAGS:-}"; \
+		export LDFLAGS="-L/usr/local/lib $${LDFLAGS:-}"; \
+	fi; \
 	if command -v uv > "/dev/null" 2>&1; then \
 		uv sync; \
 	else \
@@ -114,13 +119,13 @@ ruff-format:
 	fi
 
 hooks:
-	echo "🪝 Configurando ganchos Git (.githooks)..."
+	$(UI) step "Configurando ganchos Git (.githooks)..."
 	chmod 0755 .githooks/pre-commit .githooks/commit-msg 2> "/dev/null" || true
 	git config core.hooksPath .githooks 2> "/dev/null" || true
 	$(UI) ok "core.hooksPath -> .githooks"
 
 setup-desktop:
-	echo "🖥️  Configurando integração XDG e ícone do ModernGL..."
+	$(UI) step "Configurando integração XDG e ícone do ModernGL..."
 	sh .scripts/moderngl.sh
 	$(UI) ok "Integração de desktop configurada!"
 clean:
